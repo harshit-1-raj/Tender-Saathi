@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "TenderSaathi Phase 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "adminToken", "value": "" },
+    { "key": "tenderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "List Demo Tenders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tenders?isDemo=true&page=1&limit=10&sort=deadline"
+      }
+    },
+    {
+      "name": "Search Tenders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tenders?search=Health&category=Healthcare&sort=valueDesc"
+      }
+    },
+    {
+      "name": "Get Tender",
+      "request": { "method": "GET", "url": "{{baseUrl}}/tenders/{{tenderId}}" }
+    },
+    {
+      "name": "Create Tender - Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"[DEMO] Postman Test Tender\",\n  \"tenderNumber\": \"DEMO-POSTMAN-001\",\n  \"description\": \"Demonstration tender created for manual Postman verification.\",\n  \"department\": \"TenderSaathi Demo Department\",\n  \"category\": \"Civil Works\",\n  \"location\": { \"state\": \"Bihar\", \"district\": \"Patna\" },\n  \"estimatedValue\": 750000,\n  \"emdAmount\": 7500,\n  \"submissionDeadline\": \"2026-12-31T18:00:00.000Z\",\n  \"eligibility\": [\"Registered contractor\"],\n  \"isDemo\": true\n}"
+        },
+        "url": "{{baseUrl}}/tenders"
+      }
+    },
+    {
+      "name": "Update Tender - Admin",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{ \"status\": \"closed\" }" },
+        "url": "{{baseUrl}}/tenders/{{tenderId}}"
+      }
+    },
+    {
+      "name": "Delete Tender - Admin",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/tenders/{{tenderId}}"
+      }
+    }
+  ]
+}
